@@ -51,32 +51,43 @@
 				/>
 			</symbol>
 			<symbol id="seal-yes" viewBox="0 0 120 120">
-				<circle cx="60" cy="60" r="56" stroke-width="3.5" />
-				<circle cx="60" cy="60" r="50.5" stroke-width="1.2" />
-				<circle cx="60" cy="60" r="29" stroke-width="1.6" />
-				<text class="seal-text">
-					<textPath href="#ring" textLength="250" lengthAdjust="spacing"
-						>TOUR ID • CONFIRMED •
-					</textPath>
-				</text>
+				<!-- The ink grain roughens the rings and lettering; the tick or cross stays solid. -->
+				<g filter="url(#ink)">
+					<circle cx="60" cy="60" r="56" stroke-width="3.5" />
+					<circle cx="60" cy="60" r="50.5" stroke-width="1.2" />
+					<circle cx="60" cy="60" r="29" stroke-width="1.6" />
+					<text class="seal-text">
+						<textPath href="#ring" textLength="250" lengthAdjust="spacing"
+							>TOUR ID • CONFIRMED •
+						</textPath>
+					</text>
+				</g>
 				<path d="M47 61l9.5 9.5L74 51" stroke-width="7" />
 			</symbol>
 			<symbol id="seal-no" viewBox="0 0 120 120">
-				<circle cx="60" cy="60" r="56" stroke-width="3.5" />
-				<circle cx="60" cy="60" r="50.5" stroke-width="1.2" />
-				<circle cx="60" cy="60" r="29" stroke-width="1.6" />
-				<text class="seal-text">
-					<textPath href="#ring" textLength="250" lengthAdjust="spacing"
-						>NO TOUR ID • NOT FOUND •
-					</textPath>
-				</text>
+				<!-- The ink grain roughens the rings and lettering; the tick or cross stays solid. -->
+				<g filter="url(#ink)">
+					<circle cx="60" cy="60" r="56" stroke-width="3.5" />
+					<circle cx="60" cy="60" r="50.5" stroke-width="1.2" />
+					<circle cx="60" cy="60" r="29" stroke-width="1.6" />
+					<text class="seal-text">
+						<textPath href="#ring" textLength="250" lengthAdjust="spacing"
+							>NO TOUR ID • NOT FOUND •
+						</textPath>
+					</text>
+				</g>
 				<path d="M49 49l22 22m0-22L49 71" stroke-width="7" />
+			</symbol>
+			<symbol id="mark" viewBox="0 0 120 120">
+				<circle cx="60" cy="60" r="54" stroke-width="7" />
+				<circle cx="60" cy="60" r="41" stroke-width="2.5" />
+				<path d="M43 62l12 12 23-25" stroke-width="10" />
 			</symbol>
 		</svg>
 
 		<header class="bar">
 			<h1>
-				<svg class="mark" aria-hidden="true"><use href="#seal-yes" /></svg>
+				<svg class="mark" aria-hidden="true"><use href="#mark" /></svg>
 				ITS Checker
 			</h1>
 			<button class="sync" id="sync" type="button" hidden>

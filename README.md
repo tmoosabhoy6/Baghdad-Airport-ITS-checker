@@ -13,15 +13,15 @@ Live at https://its-checker.tmoosabhoy6.workers.dev. It opens only with the team
 
 ## Files
 
-| Path                         | What it is                                                    |
-| ---------------------------- | ------------------------------------------------------------- |
-| `src/index.ts`               | Worker: the cron sync and the protected `/api/data` endpoint  |
-| `src/nkerp.ts`               | NKERP login, paged passenger pull, row trimming               |
-| `src/site.ts`                | Serves `site/` from inside the Worker bundle                  |
-| `site/`                      | The app: `index.html`, `app.css`, `app.js`, `lookup.js`, `sw.js` |
-| `test/`                      | Tests for the lookup logic, the data endpoint and the trimming |
-| `cloudflare.config.ts`       | Worker name, cron, KV and secret bindings                     |
-| `DESIGN.md`                  | The visual system                                             |
+| Path                   | What it is                                                       |
+| ---------------------- | ---------------------------------------------------------------- |
+| `src/index.ts`         | Worker: the cron sync and the protected `/api/data` endpoint     |
+| `src/nkerp.ts`         | NKERP login, paged passenger pull, row trimming                  |
+| `src/site.ts`          | Serves `site/` from inside the Worker bundle                     |
+| `site/`                | The app: `index.html`, `app.css`, `app.js`, `lookup.js`, `sw.js` |
+| `test/`                | Tests for the lookup logic, the data endpoint and the trimming   |
+| `cloudflare.config.ts` | Worker name, cron, KV and secret bindings                        |
+| `DESIGN.md`            | The visual system                                                |
 
 ## Run it locally
 

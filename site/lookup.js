@@ -2,7 +2,7 @@
 
 /** Every 8-digit ITS number in typed or pasted text, in order, without repeats. */
 export function parseIts(text) {
-	return [...new Set(text.match(/(?<!\d)\d{8}(?!\d)/g) ?? [])];
+	return [...new Set((text.match(/\d+/g) ?? []).filter((run) => run.length === 8))];
 }
 
 /** Today's date in Baghdad (UTC+3), as yyyy-mm-dd. */

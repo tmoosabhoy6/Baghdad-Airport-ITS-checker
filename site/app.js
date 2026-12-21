@@ -45,7 +45,8 @@ const longDate = new Intl.DateTimeFormat("en-GB", {
 	month: "short",
 	timeZone: "UTC",
 });
-const day = (d, format = shortDate) => (d ? format.format(new Date(d)).replace(",", "") : "");
+const day = (d, format = shortDate) =>
+	d ? format.format(new Date(d)).replace(",", "").replaceAll(" ", "\u00a0") : "";
 
 /** "NKERP/TOUR/2026/4647" as its fixed prefix and the part people actually read out. */
 function tourId(ref) {
@@ -108,15 +109,16 @@ async function sync() {
 function paintStatus(force) {
 	const syncedAt = Number(localStorage.getItem("syncedAt"));
 	const minutes = Math.floor((Date.now() - syncedAt) / 60_000);
+	// Short forms ("4m ago") so the status fits beside the title on the narrowest phones.
 	const ago = !syncedAt
 		? ""
 		: minutes < 1
 			? "just now"
 			: minutes < 60
-				? `${minutes} min ago`
+				? `${minutes}m ago`
 				: minutes < 1440
-					? `${Math.floor(minutes / 60)} h ago`
-					: `${Math.floor(minutes / 1440)} d ago`;
+					? `${Math.floor(minutes / 60)}h ago`
+					: `${Math.floor(minutes / 1440)}d ago`;
 	const state =
 		force ??
 		(problem === "offline"
@@ -128,13 +130,15 @@ function paintStatus(force) {
 					: "ok");
 	$("sync").dataset.state = state;
 	$("sync").hidden = false;
+	// A failed or offline sync says so in words, not only by the colour of the dot.
+	const trouble = { offline: "Offline", error: "No sync" }[state];
 	$("sync-text").textContent =
 		state === "syncing"
 			? "Syncing"
-			: state === "offline"
+			: trouble
 				? ago
-					? `Offline, synced ${ago}`
-					: "Offline"
+					? `${trouble} \u00b7 ${ago}`
+					: trouble
 				: ago
 					? `Synced ${ago}`
 					: "Not synced yet";
@@ -184,7 +188,7 @@ function add(numbers) {
 		setTimeout(() => input.value || paintSlots(), 240);
 	}
 	fresh = new Set(numbers);
-	entries = [...numbers.toReversed(), ...entries.filter((its) => !fresh.has(its))];
+	entries = [...[...numbers].reverse(), ...entries.filter((its) => !fresh.has(its))];
 	render();
 }
 
@@ -351,9 +355,13 @@ function verdict({ its, tours, cancelled }) {
 				"p",
 				"why",
 				el("b", "", its),
-				was
-					? ` was on ${was.tour}, ${day(was.arrival)} to ${day(was.departure)}, but that booking is cancelled.`
-					: ` is not on any tour arriving ${facts.slice(facts.indexOf("arriving") + 9)}.`,
+				...(was
+					? [
+							" was on ",
+							el("b", "", was.tour),
+							`, ${day(was.arrival)} to ${day(was.departure)}, but that booking is cancelled.`,
+						]
+					: [` is not on any tour arriving ${facts.slice(facts.indexOf("arriving") + 9)}.`]),
 			),
 		);
 	}
@@ -405,7 +413,7 @@ function table(checked) {
 					"td",
 					"none",
 					"No tour ID",
-					cancelled[0] ? el("small", "", `Cancelled on ${cancelled[0].tour}`) : "",
+					cancelled[0] ? el("small", "", "Cancelled on ", el("b", "", cancelled[0].tour)) : "",
 				);
 				none.colSpan = 3;
 				row.append(none);
