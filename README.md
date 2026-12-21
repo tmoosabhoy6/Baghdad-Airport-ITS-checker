@@ -46,9 +46,7 @@ curl -X POST "http://localhost:5173/cdn-cgi/local/explorer/api/local/scheduled?w
 
 ## Deploy
 
-```sh
-npx cf deploy
-```
+Every push to `main` deploys by itself: Cloudflare Workers Builds runs `npm test`, then `npx cf deploy`. If a test fails, the live app stays as it was. Builds and their logs are in the Cloudflare dashboard under its-checker > Deployments.
 
 The Worker needs three secrets, set once: `NKERP_LOGIN_ID`, `NKERP_PASSWORD` and `APP_PASSCODE`.
 
