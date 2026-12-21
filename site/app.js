@@ -325,6 +325,7 @@ function verdict({ its, tours, cancelled }) {
 			el(
 				"dl",
 				"",
+				el("div", "", el("dt", "", "First city"), el("dd", "", tour.city || "Not set")),
 				el("div", "", el("dt", "", "Arrival"), el("dd", "", day(tour.arrival, longDate))),
 				el("div", "", el("dt", "", "Departure"), el("dd", "", day(tour.departure, longDate))),
 				el("div", "", el("dt", "", "ITS"), el("dd", "its", its)),
@@ -405,7 +406,12 @@ function table(checked) {
 			if (tour) {
 				row.append(
 					el("td", "ref", ...tourId(tour.tour)),
-					el("td", "", day(tour.arrival)),
+					el(
+						"td",
+						"",
+						day(tour.arrival),
+						el("small", "", tour.city ? `${tour.city} first` : "City not set"),
+					),
 					el("td", "", day(tour.departure)),
 				);
 			} else {

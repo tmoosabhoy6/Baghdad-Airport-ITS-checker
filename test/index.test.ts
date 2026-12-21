@@ -40,6 +40,11 @@ it("keeps only people with an 8-digit ITS and marks cancelled ones as not live",
 		IsApplicantActive: true,
 		IsActive: true,
 		IsCancellation: false,
+		lstSubVenuePlan: [
+			{ SubvenueName: "NAJAF", StartDate: "2026-12-28T21:00:00", IsActive: true },
+			{ SubvenueName: "KARBALA", StartDate: "2026-12-24T21:00:00", IsActive: true },
+			{ SubvenueName: "NAJAF", StartDate: "2026-12-20T21:00:00", IsActive: false },
+		],
 	};
 	expect(compact(base)).toEqual([
 		"20345678",
@@ -49,7 +54,9 @@ it("keeps only people with an 8-digit ITS and marks cancelled ones as not live",
 		"2026-12-31",
 		"Approved",
 		1,
+		"KARBALA", // the earliest stay still active, whatever order NKERP lists them in
 	]);
+	expect(compact({ ...base, lstSubVenuePlan: null })?.[7]).toBe("");
 	expect(compact({ ...base, IsCancellation: true })?.[6]).toBe(0);
 	expect(compact({ ...base, IsApplicantActive: false })?.[6]).toBe(0);
 	expect(compact({ ...base, Status: "Deleted" })?.[6]).toBe(0);

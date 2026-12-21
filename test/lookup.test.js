@@ -16,7 +16,16 @@ it("uses the Baghdad date, which is already tomorrow late in the UTC evening", (
 
 const rows = [
 	["20345678", "Past Trip", "NKERP/TOUR/2026/1000", "2026-11-25", "2026-12-01", "Completed", 1],
-	["20345678", "Current Trip", "NKERP/TOUR/2026/2000", "2026-12-18", "2026-12-26", "Current", 1],
+	[
+		"20345678",
+		"Current Trip",
+		"NKERP/TOUR/2026/2000",
+		"2026-12-18",
+		"2026-12-26",
+		"Current",
+		1,
+		"NAJAF",
+	],
 	["20345678", "Cancelled Trip", "NKERP/TOUR/2026/3000", "2026-12-20", "2026-12-24", "Deleted", 0],
 	["30456789", "Only Cancelled", "NKERP/TOUR/2026/4000", "2026-12-20", "2026-12-24", "Approved", 0],
 ];
@@ -26,6 +35,7 @@ it("puts the tour under way today first and keeps cancelled tours apart", () => 
 	const result = check(index, "20345678");
 	expect(result.tours.map((t) => t.tour)).toEqual(["NKERP/TOUR/2026/2000", "NKERP/TOUR/2026/1000"]);
 	expect(result.cancelled.map((t) => t.tour)).toEqual(["NKERP/TOUR/2026/3000"]);
+	expect(result.tours[0].city).toBe("NAJAF");
 });
 
 it("gives no tour ID to someone who was only on a cancelled tour, or is unknown", () => {

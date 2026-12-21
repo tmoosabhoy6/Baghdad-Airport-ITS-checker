@@ -10,7 +10,7 @@ ITS Checker is a working tool used one-handed in a bright arrivals hall, so it i
 - **Mono is for identifiers.** ITS numbers and tour IDs are set in B612 Mono; everything else, dates included, is B612.
 - **The tour ID's fixed prefix steps back.** `NKERP/TOUR/` is small; `2026/4647`, the part people read out, is large.
 - **Motion is the stamp.** The verdict's ink floods from where the seal lands (0.26 s) and the seal thuds in over the first 0.16 s, so it lands as the ink reaches the far edge. Rows drop in with a small stamped tick. Nothing else moves, nothing loops except the sync icon while syncing, and reduced-motion users get a short fade.
-- **The verdict must clear the keypad.** On a phone the field keeps focus, so the tour ID, name and both dates sit within about 340px of the top of the screen. Shrink margins before type.
+- **The verdict must clear the keypad.** On a phone the field keeps focus, so the tour ID, name, first city and arrival sit within about 340px of the top of the screen. Shrink margins before type.
 - **Old phones count.** Colours are plain `oklch()` tokens (no relative colour syntax) and the scripts avoid regex lookbehind and newer array methods, so the app runs on Safari 15.4 and Chrome 111 onward.
 
 ## Tokens (`site/app.css`)
@@ -38,8 +38,8 @@ Type: B612 400/700 and B612 Mono 400/700, self-hosted in `site/fonts/` (SIL Open
 
 - **Header band**: app name with the text-free seal mark (`#mark`), sync status on the right (dot, label, refresh icon). Labels stay short so they fit a 360px screen: "Synced 4m ago" (amber dot once it is over 25 minutes old), "Offline · 4m ago", "No sync · 4m ago", "Syncing". A fine guilloche line pattern (`site/guilloche.svg`) runs through the band.
 - **Slots**: eight boxes drawn over one real `<input inputmode="numeric">`. The next empty slot carries the violet caret.
-- **Verdict card**: full-colour card with the seal top right. Green: tour ID, name, then arrival, departure, ITS and tour status. Red: "No tour ID" and one sentence saying why.
-- **Table**: tinted rows with a round tick or cross, columns ITS, Tour ID, Arrival, Departure. A red row spans the last three columns with "No tour ID".
+- **Verdict card**: full-colour card with the seal top right. Green: tour ID, name, then first city, arrival, departure, ITS and tour status. Red: "No tour ID" and one sentence saying why.
+- **Table**: tinted rows with a round tick or cross, columns ITS, Tour ID, Arrival, Departure. The first city sits under the arrival date as "NAJAF first", never the bare city, which would read as the landing airport. A red row spans the last three columns with "No tour ID".
 - **Seals**: `#seal-yes` and `#seal-no` in `site/index.html`. The `#ink` SVG filter roughens the rings and lettering so they print like ink; the tick or cross stays solid because it carries the answer. 72px on phones, 112px on wide screens, always clear of the text beside and below it.
 - **App icons**: `site/icon-180.png`, `icon-192.png` and `icon-512.png` are `site/icon.svg` rendered at those sizes; redraw the SVG and re-render to change them.
 - **Icons**: drawn SVG symbols (`#i-check`, `#i-cross`, `#i-sync`), 2px round strokes. No emoji, no icon font.

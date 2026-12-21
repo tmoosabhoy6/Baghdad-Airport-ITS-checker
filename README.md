@@ -1,14 +1,15 @@
 # ITS Checker
 
-Type an ITS number and see at once whether that person has an NKERP tour ID, what it is, and their name, arrival and departure. Type or paste several and they become a green/red table.
+Type an ITS number and see at once whether that person has an NKERP tour ID, what it is, and their name, first city (Najaf or Karbala), arrival and departure. Type or paste several and they become a green/red table.
 
 Live at https://its-checker.tmoosabhoy6.workers.dev. It opens only with the team's access code.
 
 ## How it works
 
-- **Every 10 minutes** the Worker's cron logs in to NKERP, reads General Search > Passengers for every tour arriving from 30 days ago to 30 days ahead (Baghdad dates), keeps seven fields per person (ITS, name, tour ID, arrival, departure, tour status, live or cancelled) and stores that list in Workers KV. If NKERP fails or returns a partial list, the last good list stays.
+- **Every 10 minutes** the Worker's cron logs in to NKERP, reads General Search > Passengers for every tour arriving from 30 days ago to 30 days ahead (Baghdad dates), keeps eight fields per person (ITS, name, tour ID, arrival, departure, tour status, live or cancelled, first city) and stores that list in Workers KV. If NKERP fails or returns a partial list, the last good list stays.
 - **The app** downloads the list once (about 1 MB, compressed on the wire), saves it on the device and answers every lookup from memory, so results are instant and work offline. While open it asks the Worker for changes every 3 minutes; an unchanged list costs one tiny `304`.
 - **Green** means the person is on a live tour. **Red** means no tour arriving in that 60-day window, or only a cancelled booking (the app says which).
+- **First city** is the earliest stay in the tour's NKERP sub-venue plan. It reads "Not set" while a tour is pending and has no plan yet.
 - The NKERP calls are read-only: `api/accounts/Login` and `api/tours/GeneralSearchPassengers`, nothing else.
 
 ## Files

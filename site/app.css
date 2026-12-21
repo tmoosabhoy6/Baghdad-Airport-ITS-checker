@@ -704,7 +704,7 @@ td.none {
 	font: 700 0.9375rem/1.25 var(--sans);
 }
 
-td.none small {
+td small {
 	display: block;
 	white-space: normal;
 	font-size: 0.75rem;
@@ -876,7 +876,7 @@ tr.enter .icon {
 	}
 
 	.verdict dl {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(5, minmax(0, 1fr));
 	}
 
 	td {

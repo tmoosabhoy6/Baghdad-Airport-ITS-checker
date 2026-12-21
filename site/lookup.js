@@ -27,8 +27,8 @@ function rank(hit, today) {
 /** Map of ITS -> that person's tours, most relevant first. `rows` is the snapshot's row list. */
 export function buildIndex(rows, today = baghdadToday()) {
 	const index = new Map();
-	for (const [its, name, tour, arrival, departure, status, live] of rows) {
-		const hit = { its, name, tour, arrival, departure, status, live: live === 1 };
+	for (const [its, name, tour, arrival, departure, status, live, city] of rows) {
+		const hit = { its, name, tour, arrival, departure, status, live: live === 1, city };
 		if (index.has(its)) {
 			index.get(its).push(hit);
 		} else {

@@ -7,8 +7,8 @@ const WINDOW_DAYS = 30;
 // switch to pulling only changed tours if that load on NKERP ever matters.
 const PAGE_SIZE = 1000;
 
-/** [its, name, tourId, arrival, departure, status, live]: the only fields that leave the Worker. */
-export type Row = [string, string, string, string, string, string, 0 | 1];
+/** [its, name, tourId, arrival, departure, status, live, firstCity]: the only fields that leave the Worker. */
+export type Row = [string, string, string, string, string, string, 0 | 1, string];
 
 export interface Snapshot {
 	from: string;
@@ -26,6 +26,12 @@ export interface Passenger {
 	IsApplicantActive?: boolean;
 	IsActive?: boolean;
 	IsCancellation?: boolean;
+	lstSubVenuePlan?: Array<{
+		SubvenueName?: string | null;
+		StartDate?: string | null;
+		IsActive?: boolean;
+		IsRemoved?: boolean;
+	}> | null;
 }
 
 interface SearchResult {
@@ -50,6 +56,10 @@ export function compact(p: Passenger): Row | null {
 	}
 	// NKERP draws a passenger in red when any of these three flags is off.
 	const live = p.IsApplicantActive && p.IsActive && !p.IsCancellation && p.Status !== "Deleted";
+	// The tour's city stays (NAJAF, KARBALA). A pending tour has none until NKERP approves its plan.
+	const [first] = (p.lstSubVenuePlan ?? [])
+		.filter((stay) => stay.IsActive && !stay.IsRemoved)
+		.sort((a, b) => clean(a.StartDate).localeCompare(clean(b.StartDate)));
 	return [
 		its,
 		clean(p.ApplicantName),
@@ -58,6 +68,7 @@ export function compact(p: Passenger): Row | null {
 		clean(p.EndDate).slice(0, 10),
 		clean(p.Status),
 		live ? 1 : 0,
+		clean(first?.SubvenueName),
 	];
 }
 
